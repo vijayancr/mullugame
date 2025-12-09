@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mini-game
+  labels:
+    app: mini-game
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-game
+  template:
+    metadata:
+      labels:
+        app: mini-game
+    spec:
+      containers:
+      - name: mini-game
+        image: olilanz/mini-game:latest
+        ports:
+        - containerPort: 80
